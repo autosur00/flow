@@ -112,7 +112,7 @@ class ChromaVectorStoreComponent(LCVectorStoreComponent):
             client = Client(settings=chroma_settings)
 
         # Check persist_directory and expand it if it is a relative path
-        persist_directory = self.resolve_path(self.persist_directory) if self.persist_directory is not None else None
+        persist_directory = self.resolve_path(self.persist_directory) if self.persist_directory else None
 
         chroma = Chroma(
             persist_directory=persist_directory,

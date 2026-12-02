@@ -52,6 +52,35 @@ make run_cli
 ```
 For more information, see [DEVELOPMENT.md](./DEVELOPMENT.md).
 
+#### Local Engine starter flows
+
+The Starter Projects folder includes **Local Engine RAG**, **Local Engine Router**,
+and **Local Engine Tool Agent**. Start two local [Hanzo Engine](https://github.com/hanzoai/engine)
+servers before running them. The commands below use the model names and ports
+configured in the templates. Run each server in its own terminal.
+
+```sh
+hanzo-engine serve -m zenlm/zen-nano-0.6b --host 127.0.0.1 -p 1234 \
+  --no-advertise --served-model-name zen-nano --cpu --dtype f32
+hanzo-engine serve --host 127.0.0.1 -p 1235 --no-advertise \
+  --served-model-name all-MiniLM-L6-v2 embedding \
+  -m sentence-transformers/all-MiniLM-L6-v2 --cpu --dtype f32
+```
+
+If a model is already downloaded, pass its local directory to `-m`. Each server
+should report its alias at `/v1/models`. The templates use `local-engine` as a
+placeholder for clients that require a key when talking to an unauthenticated
+loopback server.
+
+From a source checkout, install the locked Python dependencies and run the
+starter schema and execution tests against those servers.
+
+```sh
+uv sync --frozen --extra postgresql
+HANZO_FLOW_TEST_LOCAL_ENGINE=1 uv run --frozen pytest -q \
+  src/backend/tests/unit/template/test_local_engine_starters.py
+```
+
 ### Docker
 Start a Hanzo Flow container with default settings:
 ```shell
