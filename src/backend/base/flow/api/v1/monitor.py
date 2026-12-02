@@ -2,7 +2,7 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from fastapi_pagination import Page, Params
+from fastapi_pagination import Page, Params, set_page
 from fastapi_pagination.ext.sqlmodel import apaginate
 from sqlmodel import col, delete, select
 
@@ -483,10 +483,12 @@ async def get_transactions(
         )
         import warnings
 
-        with warnings.catch_warnings():
+        with warnings.catch_warnings(), set_page(Page[TransactionLogsResponse]):
             warnings.filterwarnings(
                 "ignore", category=DeprecationWarning, module=r"fastapi_pagination\.ext\.sqlalchemy"
             )
-            return await apaginate(session, stmt, params=params, transformer=transform_transaction_table_for_logs)
+            return await apaginate(
+                session, stmt, params=params or Params(), transformer=transform_transaction_table_for_logs
+            )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e)) from e

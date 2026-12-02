@@ -153,6 +153,7 @@ override-dependencies = [
 
 [project.scripts]
 flow = "flow.launcher:main"
+hanzo-flow = "flow.launcher:main"
 
 [tool.codespell]
 skip = '.git,*.pdf,*.svg,*.pdf,*.yaml,*.ipynb,poetry.lock,*.min.js,*.css,package-lock.json,*.trig.,**/node_modules/**,./stuff/*,*.csv'

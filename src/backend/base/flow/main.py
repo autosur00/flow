@@ -18,7 +18,6 @@ from fastapi import FastAPI, HTTPException, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi_pagination import add_pagination
 from filelock import FileLock
 from lfx.interface.utils import setup_llm_caching
 from lfx.log.logger import configure, logger
@@ -586,8 +585,6 @@ def create_app():
         )
 
     FastAPIInstrumentor.instrument_app(app)
-
-    add_pagination(app)
 
     return app
 

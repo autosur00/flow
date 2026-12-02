@@ -112,10 +112,12 @@ class ToolCallingAgentComponent(LCToolsAgentComponent):
         # Backward-compat: serialized flows embed an older AgentComponent whose
         # _get_llm() does not pass stream=True to get_llm(), so the resolved
         # chat model is instantiated with streaming=False. Force streaming here
-        # — at the live parent chokepoint — so astream_events() emits
-        # on_chat_model_stream chunks regardless of the embedded code version.
-        # Agent streaming is mandatory and has no opt-out.
-        if getattr(llm, "streaming", True) is False:
+        # so astream_events() emits on_chat_model_stream chunks. Honor models
+        # that explicitly disable streaming for tool calls.
+        if getattr(llm, "streaming", True) is False and getattr(llm, "disable_streaming", False) not in (
+            True,
+            "tool_calling",
+        ):
             with contextlib.suppress(AttributeError, TypeError, ValueError):
                 llm.streaming = True
 
